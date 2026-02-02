@@ -1,5 +1,4 @@
 import AddAssetPage from "./components/AddAssetPage";
-import AssetAllocationCard from "./components/AssetAllocationCard";
 import HoldingsTable from "./components/HoldingsTable";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Home";

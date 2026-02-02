@@ -12,15 +12,13 @@ import { useNavigate } from "react-router-dom";
 const PortfolioHeader = ({
   portfolioValue,
   totalReturn,
-  onAddAsset,
   onRemoveAsset,
 }) => {
   const isProfit = totalReturn >= 0;
-      const navigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
     <header className="w-full h-20 px-8 flex items-center justify-between bg-white border-b border-gray-200">
-      {/* LEFT — Brand */}
       <div className="flex items-center gap-3">
         <Wallet className="w-8 h-8 text-black stroke-[2.5]" />
         <span className="text-2xl font-bold tracking-tight">
@@ -28,9 +26,7 @@ const PortfolioHeader = ({
         </span>
       </div>
 
-      {/* RIGHT — Stats + Actions */}
       <div className="flex items-center gap-8">
-        {/* Portfolio Value */}
         <div className="flex items-center gap-3">
           <Wallet className="w-5 h-5 text-gray-700 stroke-[2.5]" />
           <div className="leading-tight">
@@ -43,7 +39,6 @@ const PortfolioHeader = ({
           </div>
         </div>
 
-        {/* Profit / Loss */}
         <div className="flex items-center gap-3">
           {isProfit ? (
             <TrendingUp className="w-6 h-6 text-green-600 stroke-[2.5]" />
@@ -65,7 +60,7 @@ const PortfolioHeader = ({
           </div>
         </div>
 
-        {/* Actions */}
+      
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigate("/add-asset")}

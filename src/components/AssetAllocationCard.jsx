@@ -26,7 +26,6 @@ const AssetAllocationCard = ({ allocation, riskscore }) => {
 
   const total = data.reduce((sum, d) => sum + d.value, 0);
 
-  // Format currency
   const formatCurrency = (value) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -51,7 +50,6 @@ const AssetAllocationCard = ({ allocation, riskscore }) => {
       </div>
 
       <div className="flex flex-col lg:flex-row items-start gap-8">
-        {/* Chart Container - Bigger and aligned to top */}
         <div className="w-full lg:w-2/5">
           <div className="flex justify-center">
             <div className="w-full max-w-md h-80">
@@ -103,11 +101,10 @@ const AssetAllocationCard = ({ allocation, riskscore }) => {
             </div>
           </div>
           
-          {/* Chart Summary */}
           <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
             {data.map((item) => {
               const percentage = total > 0 ? (item.value / total) * 100 : 0;
-              if (percentage < 5) return null; // Skip very small allocations
+              if (percentage < 5) return null;
               
               return (
                 <div key={item.name} className="bg-white p-3 rounded-lg border border-gray-200">
@@ -131,7 +128,6 @@ const AssetAllocationCard = ({ allocation, riskscore }) => {
           </div>
         </div>
 
-        {/* Allocation Table - Adjusted to take remaining space */}
         <div className="w-full lg:w-3/5">
           <div className="overflow-hidden rounded-lg border border-gray-200">
             <table className="min-w-full divide-y divide-gray-200">
@@ -190,7 +186,6 @@ const AssetAllocationCard = ({ allocation, riskscore }) => {
                   );
                 })}
                 
-                {/* Total Row */}
                 <tr className="bg-gray-50 border-t-2 border-gray-300">
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">
                     Total

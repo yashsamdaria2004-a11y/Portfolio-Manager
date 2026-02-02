@@ -6,7 +6,6 @@ import {
   TrendingDown,
   IndianRupee,
   BarChart3,
-  Sparkles,
   Flame,
   Info,
   Package,
@@ -32,7 +31,6 @@ const HoldingsTable = () => {
     Cash: "bg-gray-100 text-gray-800 border border-gray-200",
   };
 
-  // Simulate fetching data from backend
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -124,7 +122,6 @@ const HoldingsTable = () => {
     fetchData();
   }, []);
 
-  // Helper for P/L
   const calcPL = (holding) => {
     return holding.qty * (holding.currentPrice - holding.buyPrice);
   };
@@ -141,13 +138,11 @@ const HoldingsTable = () => {
     return holding.qty * holding.buyPrice;
   };
 
-  // Calculate totals
   const totalMarketValue = holdings.reduce((sum, h) => sum + getMarketValue(h), 0);
   const totalInvestment = holdings.reduce((sum, h) => sum + getTotalInvestment(h), 0);
   const totalPL = totalMarketValue - totalInvestment;
   const totalPLPercent = totalInvestment > 0 ? (totalPL / totalInvestment) * 100 : 0;
 
-  // Format currency
   const formatCurrency = (value) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -157,7 +152,6 @@ const HoldingsTable = () => {
     }).format(value);
   };
 
-  // Sort function
   const sortedHoldings = React.useMemo(() => {
     let sortableItems = [...holdings];
     if (sortConfig.key) {
@@ -202,7 +196,6 @@ const HoldingsTable = () => {
     setSortConfig({ key, direction });
   };
 
-  // Loading skeleton
   if (loading) {
     return (
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -265,7 +258,6 @@ const HoldingsTable = () => {
         </div>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 border-b border-gray-100 bg-gray-50">
         <div className="bg-white p-4 rounded-xl border border-gray-200 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between">
@@ -313,7 +305,6 @@ const HoldingsTable = () => {
         </div>
       </div>
 
-      {/* Table */}
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="bg-gray-50">

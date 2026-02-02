@@ -2,15 +2,6 @@ import React, { useState } from "react";
 import { CheckIcon } from "@heroicons/react/24/solid";
 
 const assetTypes = ["EQUITY", "BOND", "COMMODITY", "CRYPTO", "CASH"];
-const currencies = ["INR"];
-
-// Mock data for symbol suggestions
-const mockSuggestions = [
-  { symbol: "AAPL", name: "Apple Inc.", currentPrice: 172.35 },
-  { symbol: "GOOGL", name: "Alphabet Inc.", currentPrice: 142.65 },
-  { symbol: "TSLA", name: "Tesla Inc.", currentPrice: 245.18 },
-  { symbol: "BTC", name: "Bitcoin", currentPrice: 43000 },
-];
 
 export default function AddAssetPage() {
   const [assetType, setAssetType] = useState("");
@@ -28,27 +19,6 @@ export default function AddAssetPage() {
   const [suggestions, setSuggestions] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
 
-  // Mock symbol search
-  const handleSymbolChange = (value) => {
-    setSymbol(value.toUpperCase());
-
-    if (value.length < 2) {
-      setSuggestions([]);
-      return;
-    }
-
-    setLoadingSuggestions(true);
-
-    setTimeout(() => {
-      const filtered = mockSuggestions.filter(
-        (item) =>
-          item.symbol.toLowerCase().includes(value.toLowerCase()) ||
-          item.name.toLowerCase().includes(value.toLowerCase())
-      );
-      setSuggestions(filtered);
-      setLoadingSuggestions(false);
-    }, 300);
-  };
 
   const selectSuggestion = (item) => {
     setSymbol(item.symbol);
@@ -62,7 +32,6 @@ export default function AddAssetPage() {
       <h2 className="text-2xl font-bold mb-4">Add New Asset</h2>
 
       <div className="space-y-4">
-        {/* Asset Type */}
         <div>
           <label className="block text-sm font-medium text-gray-700">
             Asset Type *
@@ -79,7 +48,6 @@ export default function AddAssetPage() {
           </select>
         </div>
 
-        {/* Symbol */}
         {assetType !== "CASH" && (
           <div className="relative">
             <label className="block text-sm font-medium text-gray-700">
@@ -114,7 +82,6 @@ export default function AddAssetPage() {
           </div>
         )}
 
-        {/* Name */}
         {assetType !== "CASH" && (
           <div>
             <label className="block text-sm font-medium text-gray-700">
@@ -129,7 +96,6 @@ export default function AddAssetPage() {
           </div>
         )}
 
-        {/* CASH → Amount */}
         {assetType === "CASH" && (
           <div>
             <label className="block text-sm font-medium text-gray-700">
@@ -144,7 +110,6 @@ export default function AddAssetPage() {
           </div>
         )}
 
-        {/* Quantity */}
         {assetType !== "CASH" && (
           <div>
             <label className="block text-sm font-medium text-gray-700">
@@ -159,7 +124,6 @@ export default function AddAssetPage() {
           </div>
         )}
 
-        {/* Avg Buy Price */}
         {assetType !== "CASH" && (
           <div>
             <label className="block text-sm font-medium text-gray-700">
@@ -173,7 +137,6 @@ export default function AddAssetPage() {
             />
           </div>
         )}
-               {/* Buttons (visual only) */}
         <div className="pt-4 flex space-x-3">
           <button className="flex-1 py-2 border rounded-lg">
             Reset
